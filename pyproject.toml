@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "watchdog>=7.1.1",
+    "watchdog>=7.1.1,<8",
 ]
 
 [build-system]

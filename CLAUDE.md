@@ -49,7 +49,7 @@ Each PRD milestone is a version `V0.#`. When a milestone is done: all tests pass
 | Version | Scope | Status |
 |---|---|---|
 | V0.1 | Core logic + tests: `rules.py`, `mover.py` (collisions, log, undo), `config.py` | ✅ done |
-| V0.2 | Readiness + watcher + worker, headless (`--headless`); browser-pattern integration tests, 500-file burst, latency p95 < 1 s | |
+| V0.2 | Readiness + watcher + worker, headless (`--headless`); browser-pattern integration tests, 500-file burst, latency p95 < 1 s | ✅ done |
 | V0.3 | Tray + toasts + pause/resume + start with Windows | |
 | V0.4 | Window: activity list + per-row undo, Cleanup preview, Settings + groups editor | |
 | V0.5 | Packaging: `build.ps1` → single exe; manual browser tests | |
@@ -62,4 +62,7 @@ Update the Status column when a milestone ships.
 - Pass time/clock and paths in rather than reading globals, so tests are fast and deterministic.
 - Use `ctypes` for Win32 calls (Known Folder, exclusive open, mutex, Run key via `winreg`) — no pywin32 dependency.
 - Logging via the stdlib `logging` module; never `print` in app code.
+- `watcher.py` subclasses watchdog's Windows reader (`_LowLatencyReader`) because stock watchdog batches events for a full 1 s; a shorter observer timeout costs measurable idle CPU instead. It touches watchdog internals, so watchdog is pinned `<8` — the latency test in `tests/integration` guards it. Re-check it when bumping watchdog.
+- `app.py` (`App`) wires config + move log + worker + watcher; tray/UI build on it. `--folder` overrides are never saved.
+- Integration tests never touch the real Downloads folder. Don't run the app against the real Downloads during development; use `--folder <temp dir> --data-dir <temp dir>`.
 - Commit messages: `V0.#: <summary>` for milestone commits.

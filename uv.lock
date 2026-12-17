@@ -25,7 +25,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "watchdog", specifier = ">=7.1.1" }]
+requires-dist = [{ name = "watchdog", specifier = ">=7.1.1,<8" }]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=9.2.0" }]

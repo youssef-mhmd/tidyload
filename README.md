@@ -11,6 +11,9 @@ Requires [uv](https://docs.astral.sh/uv/).
 ```powershell
 uv sync
 uv run pytest
+
+# try it headless against a scratch folder
+uv run python -m download_sorter --headless --folder C:\temp\dl --data-dir C:\temp\dl-data
 ```
 
 ## Status
@@ -18,3 +21,4 @@ uv run pytest
 | Version | Scope |
 |---|---|
 | V0.1 | Core logic: sorting rules, collision-safe mover, move log + undo, config |
+| V0.2 | Headless sorter: completion detection, watcher, worker; ~290 ms typical latency |

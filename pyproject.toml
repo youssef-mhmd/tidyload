@@ -1,0 +1,27 @@
+[project]
+name = "download-sorter"
+version = "0.1.0"
+description = "Keeps the Windows Downloads folder tidy by sorting finished downloads into folders by type."
+readme = "README.md"
+authors = [
+    { name = "Youssef Mohamed", email = "youssef_mhmd7@outlook.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "watchdog>=7.1.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[project.scripts]
+download-sorter = "download_sorter.__main__:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

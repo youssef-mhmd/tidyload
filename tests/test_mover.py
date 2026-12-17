@@ -203,3 +203,11 @@ def test_undo_limited_to_last_20_batches(tmp_path):
     ids = [log.record(f"s{i}", f"d{i}", batch_id=f"b{i}", now=float(i)).batch_id for i in range(25)]
     assert log.undoable_batches() == ids[-20:][::-1]
     assert log.undo_batch("b0").restored == 0  # too old: refused
+
+
+def test_undo_reports_restored_paths(tmp_path):
+    log = MoveLog(tmp_path / "moves.jsonl")
+    src, _ = _sort(tmp_path, log, "a.pdf")
+    seen = []
+    log.undo_last(on_restored=seen.append)
+    assert seen == [src]

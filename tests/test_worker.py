@@ -189,3 +189,28 @@ def test_hidden_file_ignored(env):
     w.add(p)
     settle(w, clock, 1)
     assert p.exists()
+
+
+def test_restored_file_is_not_resorted(env):
+    w, folder, clock, moved, _ = env
+    p = folder / "a.pdf"
+    p.write_bytes(b"data")
+    w.suppress(p)  # e.g. just put back by Undo
+    w.add(p)
+    settle(w, clock, 1)
+    assert p.exists()
+
+
+def test_suppression_ends_when_file_changes(env):
+    import os
+
+    w, folder, clock, moved, _ = env
+    p = folder / "a.pdf"
+    p.write_bytes(b"data")
+    w.suppress(p)
+    p.unlink()
+    p.write_bytes(b"a brand new download")
+    os.utime(p, ns=(1, 2_000_000_000))
+    w.add(p)
+    settle(w, clock, 1)
+    assert not p.exists()

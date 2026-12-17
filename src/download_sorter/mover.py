@@ -201,21 +201,23 @@ class MoveLog:
         live = {e.batch_id for e in entries if not e.undone}
         return [b for b in recent if b in live]
 
-    def undo_last(self) -> UndoResult:
+    # on_restored(path) is called right after each file is put back, so the caller can stop
+    # the watcher from re-sorting it.
+    def undo_last(self, on_restored=None) -> UndoResult:
         batches = self.undoable_batches()
         if not batches:
             return UndoResult()
-        return self.undo_batch(batches[0])
+        return self.undo_batch(batches[0], on_restored)
 
-    def undo_batch(self, batch_id: str) -> UndoResult:
+    def undo_batch(self, batch_id: str, on_restored=None) -> UndoResult:
         if batch_id not in self.undoable_batches():
             return UndoResult()
-        return self._undo(lambda e: e.batch_id == batch_id)
+        return self._undo(lambda e: e.batch_id == batch_id, on_restored)
 
-    def undo_entry(self, entry_id: str) -> UndoResult:
-        return self._undo(lambda e: e.id == entry_id)
+    def undo_entry(self, entry_id: str, on_restored=None) -> UndoResult:
+        return self._undo(lambda e: e.id == entry_id, on_restored)
 
-    def _undo(self, match) -> UndoResult:
+    def _undo(self, match, on_restored=None) -> UndoResult:
         result = UndoResult()
         with self._lock:
             entries = self._read()
@@ -228,7 +230,9 @@ class MoveLog:
                     continue
                 src = Path(e.src)
                 try:
-                    move_to(dst, src.parent, src.name)
+                    restored = move_to(dst, src.parent, src.name)
+                    if on_restored:
+                        on_restored(restored)
                     result.restored += 1
                     e.undone = True
                 except OSError:

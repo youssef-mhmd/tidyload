@@ -63,6 +63,7 @@ class Worker:
         self._clock = clock
         self._on_moved = on_moved
         self._pending: dict[str, _Pending] = {}
+        self._suppressed: dict[str, tuple[int, int]] = {}  # key -> (size, mtime_ns) to leave alone
         self._cond = threading.Condition()
         self._paused = False
         self._stop = False
@@ -83,6 +84,15 @@ class Worker:
                 p.next_check = min(p.next_check, now)
                 p.touched = True
             self._cond.notify()
+
+    def suppress(self, path: str | os.PathLike) -> None:
+        """Leave this file where it is (e.g. Undo just put it back) for as long as it is unchanged."""
+        try:
+            st = os.stat(path)
+        except OSError:
+            return
+        with self._cond:
+            self._suppressed[_key(path)] = (st.st_size, st.st_mtime_ns)
 
     def pause(self) -> None:
         with self._cond:
@@ -179,6 +189,13 @@ class Worker:
         now = self._clock()
         debounce = cfg.debounce_ms / 1000.0
         sig = (st.st_size, st.st_mtime_ns)
+        k = _key(path)
+        with self._cond:
+            held = self._suppressed.get(k)
+            if held is not None:
+                if held == sig:
+                    return None, False
+                del self._suppressed[k]  # replaced by something new: sort it normally
         if sig != p.sig:
             p.sig, p.sig_since = sig, now
         stable_for = now - p.sig_since

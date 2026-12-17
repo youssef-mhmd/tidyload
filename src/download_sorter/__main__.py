@@ -33,12 +33,36 @@ def run_headless(app: App) -> None:
         app.stop()
 
 
+def run_gui(app: App, show_window: bool) -> None:
+    from .gui import Gui
+    from .singleinstance import SingleInstance
+
+    instance = SingleInstance()
+    if not instance.acquire():
+        log.info("already running; asking it to show its window")
+        instance.signal_existing()
+        return
+    gui = Gui(app, show_window=show_window)
+    instance.listen(lambda: gui.post(gui.show_window))
+    gui.apply_startup_setting()
+    try:
+        gui.run()
+    finally:
+        instance.close()
+
+
 def main(argv=None) -> None:
     args = parse_args(argv)
     app = App(data_dir=args.data_dir, folder_override=args.folder)
-    setup_logging(app.data_dir, console=True)
-    # The tray UI arrives in V0.3; until then every mode runs headless.
-    run_headless(app)
+    setup_logging(app.data_dir, console=args.headless)
+    try:
+        if args.headless:
+            run_headless(app)
+        else:
+            run_gui(app, show_window=not args.background)
+    except Exception:
+        log.exception("fatal error")
+        raise
 
 
 if __name__ == "__main__":

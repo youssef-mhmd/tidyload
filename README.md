@@ -23,3 +23,4 @@ uv run python -m download_sorter --headless --folder C:\temp\dl --data-dir C:\te
 | V0.1 | Core logic: sorting rules, collision-safe mover, move log + undo, config |
 | V0.2 | Headless sorter: completion detection, watcher, worker; ~290 ms typical latency |
 | V0.3 | Tray icon + menu, toasts (batched), pause/resume, start with Windows, single instance |
+| V0.4 | Window: recent activity with per-row undo, Cleanup preview, Settings with drag-and-drop groups editor |

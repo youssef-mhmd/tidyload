@@ -51,7 +51,7 @@ Each PRD milestone is a version `V0.#`. When a milestone is done: all tests pass
 | V0.1 | Core logic + tests: `rules.py`, `mover.py` (collisions, log, undo), `config.py` | ✅ done |
 | V0.2 | Readiness + watcher + worker, headless (`--headless`); browser-pattern integration tests, 500-file burst, latency p95 < 1 s | ✅ done |
 | V0.3 | Tray + toasts + pause/resume + start with Windows | ✅ done |
-| V0.4 | Window: activity list + per-row undo, Cleanup preview, Settings + groups editor | |
+| V0.4 | Window: activity list + per-row undo, Cleanup preview, Settings + groups editor | ✅ done |
 | V0.5 | Packaging: `build.ps1` → single exe; manual browser tests | |
 
 Update the Status column when a milestone ships.

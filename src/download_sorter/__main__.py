@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
+import sys
 import time
 from pathlib import Path
 
@@ -52,6 +54,11 @@ def run_gui(app: App, show_window: bool) -> None:
 
 
 def main(argv=None) -> None:
+    # A --noconsole build has no stdout/stderr; anything printing (e.g. argparse) would crash.
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, "w")
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, "w")
     args = parse_args(argv)
     app = App(data_dir=args.data_dir, folder_override=args.folder)
     setup_logging(app.data_dir, console=args.headless)

@@ -37,7 +37,7 @@ src/download_sorter/
   startup.py    # HKCU\...\Run\DownloadSorter → "<exe> --background"
   ui/           # window: activity, cleanup preview, settings/groups editor
 tests/
-build.ps1       # PyInstaller --onefile --noconsole → DownloadSorter.exe
+build.ps1       # uv + PyInstaller --onefile --noconsole → dist/DownloadSorter.exe (entry: packaging/launcher.py)
 ```
 
 App data lives in `%APPDATA%\DownloadSorter\` (`config.json`, `moves.jsonl`, `app.log` rotating 1 MB × 3). Code that touches these takes the directory as a parameter so tests can use a temp dir.
@@ -52,7 +52,7 @@ Each PRD milestone is a version `V0.#`. When a milestone is done: all tests pass
 | V0.2 | Readiness + watcher + worker, headless (`--headless`); browser-pattern integration tests, 500-file burst, latency p95 < 1 s | ✅ done |
 | V0.3 | Tray + toasts + pause/resume + start with Windows | ✅ done |
 | V0.4 | Window: activity list + per-row undo, Cleanup preview, Settings + groups editor | ✅ done |
-| V0.5 | Packaging: `build.ps1` → single exe; manual browser tests | |
+| V0.5 | Packaging: `build.ps1` → single exe; manual browser tests | ✅ built (manual browser checklist: docs/manual-test.md) |
 
 Update the Status column when a milestone ships.
 

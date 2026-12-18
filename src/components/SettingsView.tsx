@@ -1,42 +1,14 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
-import { FolderOpen, Plus, X } from "lucide-react";
+import { FolderOpen, Plus, X } from "@phosphor-icons/react";
 import { Config, UpdateInfo } from "../types";
+import { Toggle } from "./Toggle";
 
 interface Props {
   config: Config;
   initialUpdate?: UpdateInfo | null;
   onSaved: (cfg: Config) => void;
-}
-
-function Toggle({
-  checked,
-  label,
-  onChange,
-}: {
-  checked: boolean;
-  label: string;
-  onChange: (v: boolean) => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-150 ${
-        checked ? "bg-[#ff5a36]" : "bg-[#2e2e32]"
-      }`}
-    >
-      <span
-        className={`inline-block h-3.5 w-3.5 rounded-full bg-white transition-transform duration-150 ${
-          checked ? "translate-x-[18px]" : "translate-x-[3px]"
-        }`}
-      />
-    </button>
-  );
 }
 
 function initialFolders(cfg: Config): string[] {
@@ -58,7 +30,7 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
     text: "Saved",
     kind: "muted",
   });
-  const [appVersion, setAppVersion] = useState("0.1.0");
+  const [appVersion, setAppVersion] = useState("0.1.1");
   const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(initialUpdate);
   const [updateState, setUpdateState] = useState<"idle" | "checking" | "installing">("idle");
   const [updateMsg, setUpdateMsg] = useState<string | null>(null);
@@ -79,7 +51,7 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
       setUpdateInfo(info);
       setUpdateMsg(
         info.has_update
-          ? `Version v${info.latest_version} is available`
+          ? `v${info.latest_version} available`
           : `Up to date (v${info.current_version})`
       );
     } catch (err) {
@@ -136,7 +108,7 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
     if (typeof selected === "string" && selected) {
       const normalized = selected.trim();
       if (folders.some((f) => f.toLowerCase() === normalized.toLowerCase())) {
-        setStatus({ text: "Folder is already being watched", kind: "muted" });
+        setStatus({ text: "Folder is already watched", kind: "muted" });
         return;
       }
       setFolders((prev) => [...prev, normalized]);
@@ -153,7 +125,7 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
   const handleSave = async () => {
     const parsedDebounce = Number.parseInt(debounceMs.trim(), 10);
     if (Number.isNaN(parsedDebounce) || parsedDebounce < 0 || parsedDebounce > 60000) {
-      setStatus({ text: "Wait time must be between 0 and 60000 ms", kind: "error" });
+      setStatus({ text: "Wait time must be between 0 and 60,000 ms", kind: "error" });
       return;
     }
     const cleanedFolders = folders.map((f) => f.trim()).filter(Boolean);
@@ -204,45 +176,45 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
   return (
     <div className="flex h-full flex-col px-8 py-6">
       <div className="pb-6">
-        <h1 className="text-2xl font-medium tracking-[-0.01em] text-[#ededed]">Settings</h1>
-        <p className="mt-1 text-[13px] text-[#85858b]">
-          Changes apply to the next finished download
-        </p>
+        <h1 className="text-[20px] font-medium tracking-[-0.01em] text-neutral-100">Settings</h1>
       </div>
 
       <div className="flex-1 space-y-6 overflow-y-auto pr-1 pb-4">
         <section>
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-[13px] font-medium text-[#a1a1a6]">Watched folders</h2>
+            <h2 className="text-[14px] font-medium text-neutral-400">Watched folders</h2>
             <button
+              type="button"
               onClick={handleAddFolder}
-              className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[#ededed]/[0.08] bg-[#232325] px-2.5 text-[12px] font-medium text-[#ededed] transition-colors duration-150 hover:bg-[#2c2c2f]"
+              className="inline-flex h-8 items-center gap-2 rounded-[8px] border border-neutral-700 bg-neutral-800 px-3 text-[14px] font-medium text-neutral-100 transition-colors duration-150 hover:bg-neutral-700"
             >
-              <Plus className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+              <Plus size={14} weight="regular" className="text-neutral-400" />
               Add folder
             </button>
           </div>
-          <div className="divide-y divide-[#ededed]/[0.06] rounded-xl border border-[#ededed]/[0.08] bg-[#19191b]">
+          <div className="divide-y divide-neutral-800 rounded-[12px] border border-neutral-800 bg-neutral-850">
             {folders.map((folder, idx) => (
-              <div key={`${idx}-${folder}`} className="flex h-11 items-center gap-3 px-4">
-                <FolderOpen className="h-4 w-4 shrink-0 text-[#85858b]" strokeWidth={1.5} />
-                <span title={folder} className="min-w-0 flex-1 truncate text-[13px] text-[#ededed]">
+              <div key={`${idx}-${folder}`} className="flex h-12 items-center gap-3 px-4">
+                <FolderOpen size={16} weight="regular" className="shrink-0 text-neutral-500" />
+                <span title={folder} className="min-w-0 flex-1 truncate text-[14px] text-neutral-100">
                   {folder}
                 </span>
                 <button
+                  type="button"
                   onClick={() => invoke("open_folder", { path: folder })}
-                  className="rounded-md px-2 py-1 text-[12px] text-[#a1a1a6] transition-colors duration-150 hover:bg-[#ededed]/[0.08] hover:text-[#ededed]"
+                  className="h-8 rounded-[8px] px-2 text-[14px] text-neutral-400 transition-colors duration-150 hover:bg-neutral-800 hover:text-neutral-100"
                 >
                   Open
                 </button>
                 <button
+                  type="button"
                   disabled={folders.length <= 1}
                   onClick={() => handleRemoveFolder(idx)}
                   aria-label={`Remove ${folder}`}
                   title={folders.length <= 1 ? "At least one folder is required" : "Remove folder"}
-                  className="rounded-md p-1 text-[#85858b] transition-colors duration-150 hover:bg-[#ededed]/[0.08] hover:text-[#e5484d] disabled:opacity-25"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-neutral-400 transition-colors duration-150 hover:bg-neutral-800 hover:text-status-danger disabled:opacity-30"
                 >
-                  <X className="h-4 w-4" strokeWidth={1.5} />
+                  <X size={16} weight="regular" />
                 </button>
               </div>
             ))}
@@ -250,13 +222,10 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
         </section>
 
         <section>
-          <h2 className="mb-2 text-[13px] font-medium text-[#a1a1a6]">General</h2>
-          <div className="divide-y divide-[#ededed]/[0.06] rounded-xl border border-[#ededed]/[0.08] bg-[#19191b]">
-            <div className="flex items-center justify-between gap-6 px-4 py-3.5">
-              <div>
-                <p className="text-[14px] text-[#ededed]">Start with Windows</p>
-                <p className="text-[12px] text-[#85858b]">Launch automatically at sign-in</p>
-              </div>
+          <h2 className="mb-2 text-[14px] font-medium text-neutral-400">General</h2>
+          <div className="divide-y divide-neutral-800 rounded-[12px] border border-neutral-800 bg-neutral-850">
+            <div className="flex items-center justify-between gap-6 p-4">
+              <p className="text-[16px] text-neutral-100">Start with Windows</p>
               <Toggle
                 checked={startWithWindows}
                 label="Start with Windows"
@@ -267,13 +236,8 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-6 px-4 py-3.5">
-              <div>
-                <p className="text-[14px] text-[#ededed]">Start minimized to tray</p>
-                <p className="text-[12px] text-[#85858b]">
-                  Keep the window hidden in the system tray on startup
-                </p>
-              </div>
+            <div className="flex items-center justify-between gap-6 p-4">
+              <p className="text-[16px] text-neutral-100">Start minimized to tray</p>
               <Toggle
                 checked={startMinimized}
                 label="Start minimized to tray"
@@ -284,13 +248,8 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-6 px-4 py-3.5">
-              <div>
-                <p className="text-[14px] text-[#ededed]">Sort existing files on startup</p>
-                <p className="text-[12px] text-[#85858b]">
-                  Organize loose files when TidyLoad opens
-                </p>
-              </div>
+            <div className="flex items-center justify-between gap-6 p-4">
+              <p className="text-[16px] text-neutral-100">Sort existing files on startup</p>
               <Toggle
                 checked={sortOnStartup}
                 label="Sort existing files on startup"
@@ -301,13 +260,8 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-6 px-4 py-3.5">
-              <div>
-                <p className="text-[14px] text-[#ededed]">Auto-clean added folders</p>
-                <p className="text-[12px] text-[#85858b]">
-                  Organize existing files automatically when you add a new folder to watch
-                </p>
-              </div>
+            <div className="flex items-center justify-between gap-6 p-4">
+              <p className="text-[16px] text-neutral-100">Auto-clean added folders</p>
               <Toggle
                 checked={autoCleanNewFolders}
                 label="Auto-clean added folders"
@@ -318,10 +272,10 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-6 px-4 py-3.5">
+            <div className="flex items-center justify-between gap-6 p-4">
               <div>
-                <p className="text-[14px] text-[#ededed]">Other folder</p>
-                <p className="text-[12px] text-[#85858b]">Move unmatched file types here</p>
+                <p className="text-[16px] text-neutral-100">Other folder</p>
+                <p className="text-[14px] text-neutral-500">Unmatched file types</p>
               </div>
               <div className="flex items-center gap-3">
                 <input
@@ -332,7 +286,7 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
                     setOtherFolder(e.target.value);
                     markDirty();
                   }}
-                  className="h-8 w-28 rounded-lg border border-[#ededed]/[0.08] bg-[#141415] px-2.5 text-[13px] text-[#ededed] disabled:opacity-35"
+                  className="h-10 w-32 rounded-[8px] border border-neutral-800 bg-neutral-900 px-3 text-[14px] text-neutral-100 disabled:opacity-40"
                 />
                 <Toggle
                   checked={otherEnabled}
@@ -345,14 +299,11 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-6 px-4 py-3.5">
-              <div>
-                <p className="text-[14px] text-[#ededed]">Notifications</p>
-                <p className="text-[12px] text-[#85858b]">Show a toast when files are sorted</p>
-              </div>
+            <div className="flex items-center justify-between gap-6 p-4">
+              <p className="text-[16px] text-neutral-100">Sort notifications</p>
               <Toggle
                 checked={toastsEnabled}
-                label="Notifications"
+                label="Sort notifications"
                 onChange={(v) => {
                   setToastsEnabled(v);
                   markDirty();
@@ -360,12 +311,10 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-6 px-4 py-3.5">
+            <div className="flex items-center justify-between gap-6 p-4">
               <div>
-                <p className="text-[14px] text-[#ededed]">Stability wait</p>
-                <p className="text-[12px] text-[#85858b]">
-                  Time unchanged before moving (default 250 ms)
-                </p>
+                <p className="text-[16px] text-neutral-100">Stability wait</p>
+                <p className="text-[14px] text-neutral-500">Default 250 ms</p>
               </div>
               <div className="flex items-center gap-2">
                 <input
@@ -375,25 +324,23 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
                     setDebounceMs(e.target.value);
                     markDirty();
                   }}
-                  className="h-8 w-20 rounded-lg border border-[#ededed]/[0.08] bg-[#141415] px-2.5 text-right font-mono text-[13px] tabular-nums text-[#ededed]"
+                  className="h-10 w-24 rounded-[8px] border border-neutral-800 bg-neutral-900 px-3 text-right text-[14px] tabular-nums text-neutral-100"
                 />
-                <span className="font-mono text-[12px] text-[#85858b]">ms</span>
+                <span className="text-[14px] text-neutral-500">ms</span>
               </div>
             </div>
           </div>
         </section>
 
         <section>
-          <h2 className="mb-2 text-[13px] font-medium text-[#a1a1a6]">Updates</h2>
-          <div className="flex items-center justify-between gap-6 rounded-xl border border-[#ededed]/[0.08] bg-[#19191b] px-4 py-3.5">
+          <h2 className="mb-2 text-[14px] font-medium text-neutral-400">Updates</h2>
+          <div className="flex items-center justify-between gap-6 rounded-[12px] border border-neutral-800 bg-neutral-850 p-4">
             <div>
-              <p className="text-[14px] text-[#ededed]">
+              <p className="text-[16px] text-neutral-100">
                 TidyLoad{" "}
-                <span className="font-mono text-[12px] text-[#85858b]">v{appVersion}</span>
+                <span className="text-[14px] tabular-nums text-neutral-500">v{appVersion}</span>
               </p>
-              <p className="text-[12px] text-[#85858b]">
-                {updateMsg ?? "Checks GitHub Releases for newer versions"}
-              </p>
+              {updateMsg && <p className="text-[14px] text-neutral-400">{updateMsg}</p>}
             </div>
             <div className="flex items-center gap-2">
               {updateInfo?.has_update ? (
@@ -401,7 +348,7 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
                   <button
                     type="button"
                     onClick={() => invoke("open_url", { url: updateInfo.release_url })}
-                    className="h-8 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-[12px] text-[#a1a1a6] transition-colors duration-150 hover:text-[#ededed]"
+                    className="h-10 rounded-[8px] border border-neutral-700 bg-neutral-800 px-4 text-[14px] font-medium text-neutral-400 transition-colors duration-150 hover:bg-neutral-700 hover:text-neutral-100"
                   >
                     Notes
                   </button>
@@ -409,7 +356,7 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
                     type="button"
                     disabled={updateState !== "idle"}
                     onClick={handleInstallUpdate}
-                    className="h-8 rounded-lg bg-[#ededed] px-3 text-[12px] font-medium text-[#141415] transition-colors duration-150 hover:bg-white disabled:opacity-45"
+                    className="h-10 rounded-[8px] bg-accent px-4 text-[14px] font-medium text-neutral-50 transition-colors duration-150 hover:bg-accent-hover disabled:opacity-40"
                   >
                     {updateState === "installing"
                       ? "Installing…"
@@ -421,7 +368,7 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
                   type="button"
                   disabled={updateState !== "idle"}
                   onClick={handleCheckUpdate}
-                  className="h-8 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-[12px] font-medium text-[#ededed] transition-colors duration-150 hover:bg-[#2c2c2f] disabled:opacity-45"
+                  className="h-10 rounded-[8px] border border-neutral-700 bg-neutral-800 px-4 text-[14px] font-medium text-neutral-100 transition-colors duration-150 hover:bg-neutral-700 disabled:opacity-40"
                 >
                   {updateState === "checking" ? "Checking…" : "Check now"}
                 </button>
@@ -432,29 +379,31 @@ export function SettingsView({ config, initialUpdate = null, onSaved }: Props) {
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between gap-4 pt-1">
+      <div className="flex items-center justify-between gap-4">
         <span
-          className={`text-[13px] ${
+          className={`text-[14px] ${
             status.kind === "error"
-              ? "text-[#e5484d]"
+              ? "text-status-danger"
               : status.kind === "ok"
-                ? "text-[#4cc38a]"
-                : "text-[#85858b]"
+                ? "text-status-active"
+                : "text-neutral-500"
           }`}
         >
           {status.text}
         </span>
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={handleDiscard}
             disabled={!dirty}
-            className="h-9 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-4 text-[13px] font-medium text-[#ededed] transition-colors duration-150 hover:bg-[#2c2c2f] disabled:opacity-35"
+            className="h-10 rounded-[8px] border border-neutral-700 bg-neutral-800 px-4 text-[14px] font-medium text-neutral-100 transition-colors duration-150 hover:bg-neutral-700 disabled:opacity-40"
           >
             Discard
           </button>
           <button
+            type="button"
             onClick={handleSave}
-            className="h-9 rounded-lg bg-[#ededed] px-4 text-[13px] font-medium text-[#141415] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+            className="h-10 rounded-[8px] bg-accent px-4 text-[14px] font-medium text-neutral-50 transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98]"
           >
             Save settings
           </button>

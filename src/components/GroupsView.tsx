@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { Plus, Search, X } from "lucide-react";
-import { Config, Group, groupBadgeStyle, plural } from "../types";
+import { MagnifyingGlass, Plus, X } from "@phosphor-icons/react";
+import { Config, Group, formatNumber, plural } from "../types";
 import { GROUP_ICON_OPTIONS, GroupIcon, resolveIconId } from "./GroupIcon";
 
 interface Props {
@@ -55,8 +55,8 @@ export function GroupsView({ config, onSaved }: Props) {
   }, []);
 
   const openContextMenu = (x: number, y: number, ext: string) => {
-    const menuW = 192;
-    const menuH = Math.min(groups.length * 32 + 76, 340);
+    const menuW = 208;
+    const menuH = Math.min(groups.length * 36 + 76, 360);
     setCtxMenu({
       x: Math.max(12, Math.min(x, window.innerWidth - menuW - 12)),
       y: Math.max(12, Math.min(y, window.innerHeight - menuH - 12)),
@@ -195,39 +195,38 @@ export function GroupsView({ config, onSaved }: Props) {
   return (
     <div className="flex h-full flex-col px-8 py-6">
       <div className="pb-6">
-        <h1 className="text-2xl font-medium tracking-[-0.01em] text-[#ededed]">Groups</h1>
-        <p className="mt-1 text-[13px] text-[#85858b]">
-          Drag an extension onto a group or click it to move
-        </p>
+        <h1 className="text-[20px] font-medium tracking-[-0.01em] text-neutral-100">Groups</h1>
       </div>
 
       {/* Master-Detail Split */}
-      <div className="grid min-h-0 flex-1 grid-cols-[224px_1fr] gap-4 pb-4">
-        {/* Left List */}
-        <div className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#ededed]/[0.08] bg-[#19191b]">
-          <div className="border-b border-[#ededed]/[0.08] p-2">
+      <div className="grid min-h-0 flex-1 grid-cols-[240px_1fr] gap-4 pb-4">
+        {/* Left List — outer radius 16px = inner radius 8px + padding 8px */}
+        <div className="flex min-h-0 flex-col overflow-hidden rounded-[16px] border border-neutral-800 bg-neutral-850">
+          <div className="border-b border-neutral-800 p-2">
             <div className="relative">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#85858b]"
-                strokeWidth={1.5}
+              <MagnifyingGlass
+                size={14}
+                weight="regular"
+                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-neutral-500"
               />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter"
                 aria-label="Filter groups or extensions"
-                className="h-8 w-full rounded-lg bg-[#141415] pr-2.5 pl-8 text-[13px] text-[#ededed] placeholder:text-[#85858b]"
+                className="h-10 w-full rounded-[8px] bg-neutral-900 pr-3 pl-10 text-[14px] text-neutral-100 placeholder:text-neutral-500"
               />
             </div>
           </div>
 
-          <div className="flex-1 space-y-0.5 overflow-y-auto p-2">
+          <div className="flex-1 space-y-1 overflow-y-auto p-2">
             {filteredGroups.map(({ g, idx }) => {
               const isSelected = idx === selectedIdx;
               const isDropTarget = dragOverIdx === idx && dragExt && dragExt.fromIdx !== idx;
               return (
                 <button
                   key={`${idx}-${g.name}`}
+                  type="button"
                   onClick={() => {
                     setSelectedIdx(idx);
                     setConfirmDeleteIdx(null);
@@ -245,37 +244,37 @@ export function GroupsView({ config, onSaved }: Props) {
                     }
                     setDragExt(null);
                   }}
-                  className={`flex h-9 w-full items-center justify-between rounded-lg px-2.5 text-left text-[13px] transition-colors duration-150 ${
+                  className={`flex h-10 w-full items-center justify-between gap-2 rounded-[8px] px-3 text-left text-[14px] transition-colors duration-150 ${
                     isDropTarget
-                      ? "bg-[#ff5a36]/15 text-[#ededed] ring-1 ring-[#ff5a36]"
+                      ? "bg-accent/15 text-neutral-100 ring-1 ring-accent"
                       : isSelected
-                        ? "bg-[#232325] font-medium text-[#ededed]"
-                        : "text-[#a1a1a6] hover:bg-[#232325]/50 hover:text-[#ededed]"
+                        ? "bg-neutral-800 font-medium text-neutral-100"
+                        : "text-neutral-400 hover:bg-neutral-800/60 hover:text-neutral-100"
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <GroupIcon
                       group={g.name}
                       icon={g.icon}
-                      className={`h-4 w-4 shrink-0 ${isSelected ? "text-[#ededed]" : "text-[#85858b]"}`}
+                      size={14}
+                      className={isSelected ? "shrink-0 text-accent" : "shrink-0 text-neutral-500"}
                     />
                     <span className="truncate">{g.name || "Untitled"}</span>
                   </span>
-                  <span className="font-mono text-[12px] tabular-nums text-[#85858b]">
-                    {g.extensions.length}
+                  <span className="shrink-0 text-[14px] tabular-nums text-neutral-500">
+                    {formatNumber(g.extensions.length)}
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="relative flex items-center gap-1.5 border-t border-[#ededed]/[0.08] p-2">
+          <div className="relative flex items-center gap-2 border-t border-neutral-800 p-2">
             {iconPickerFor === "new" && (
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="absolute right-2 bottom-12 left-2 z-40 rounded-xl border border-[#ededed]/[0.1] bg-[#232325] p-2"
+                className="animate-surface-enter absolute right-2 bottom-14 left-2 z-40 rounded-[16px] border border-neutral-700 bg-neutral-800 p-2"
               >
-                <p className="mb-1.5 px-1 text-[11px] text-[#85858b]">Choose icon</p>
                 <div className="grid grid-cols-6 gap-1">
                   {GROUP_ICON_OPTIONS.map(({ id, label, Icon }) => (
                     <button
@@ -287,13 +286,13 @@ export function GroupsView({ config, onSaved }: Props) {
                         setNewGroupIcon(id);
                         setIconPickerFor(null);
                       }}
-                      className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors duration-150 ${
+                      className={`flex h-8 w-8 items-center justify-center rounded-[8px] transition-colors duration-150 ${
                         newGroupIcon === id
-                          ? "bg-[#ededed] text-[#141415]"
-                          : "text-[#a1a1a6] hover:bg-[#ededed]/[0.08] hover:text-[#ededed]"
+                          ? "bg-accent text-neutral-50"
+                          : "text-neutral-400 hover:bg-neutral-700 hover:text-neutral-100"
                       }`}
                     >
-                      <Icon className="h-4 w-4" strokeWidth={1.5} />
+                      <Icon size={16} weight="regular" />
                     </button>
                   ))}
                 </div>
@@ -307,9 +306,9 @@ export function GroupsView({ config, onSaved }: Props) {
               }}
               aria-label="Choose icon for new group"
               title="Choose icon"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ededed]/[0.08] bg-[#141415] text-[#a1a1a6] transition-colors duration-150 hover:text-[#ededed]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-neutral-800 bg-neutral-900 text-neutral-400 transition-colors duration-150 hover:text-neutral-100"
             >
-              <GroupIcon group="" icon={newGroupIcon} className="h-4 w-4" />
+              <GroupIcon group="" icon={newGroupIcon} size={16} />
             </button>
             <input
               value={newGroupName}
@@ -317,29 +316,30 @@ export function GroupsView({ config, onSaved }: Props) {
               onKeyDown={(e) => e.key === "Enter" && addGroup()}
               placeholder="New group"
               aria-label="New group name"
-              className="h-8 min-w-0 flex-1 rounded-lg bg-[#141415] px-2.5 text-[13px] text-[#ededed] placeholder:text-[#85858b]"
+              className="h-10 min-w-0 flex-1 rounded-[8px] bg-neutral-900 px-3 text-[14px] text-neutral-100 placeholder:text-neutral-500"
             />
             <button
+              type="button"
               onClick={addGroup}
               aria-label="Add group"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ededed]/[0.08] bg-[#232325] text-[#ededed] transition-colors duration-150 hover:bg-[#2c2c2f]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-neutral-700 bg-neutral-800 text-neutral-100 transition-colors duration-150 hover:bg-neutral-700"
             >
-              <Plus className="h-4 w-4" strokeWidth={1.5} />
+              <Plus size={16} weight="regular" />
             </button>
           </div>
         </div>
 
         {/* Right Inspector */}
-        <div className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#ededed]/[0.08] bg-[#19191b]">
+        <div className="flex min-h-0 flex-col overflow-hidden rounded-[16px] border border-neutral-800 bg-neutral-850">
           {!active ? (
-            <div className="flex flex-1 items-center justify-center text-[13px] text-[#85858b]">
+            <div className="flex flex-1 items-center justify-center text-[14px] text-neutral-500">
               Select a group
             </div>
           ) : (
             <>
-              <div className="border-b border-[#ededed]/[0.08] p-5">
+              <div className="border-b border-neutral-800 p-4">
                 <div className="flex items-center justify-between gap-4">
-                  <div className="relative flex items-center gap-2.5">
+                  <div className="relative flex min-w-0 items-center gap-3">
                     <button
                       type="button"
                       onClick={(e) => {
@@ -348,16 +348,15 @@ export function GroupsView({ config, onSaved }: Props) {
                       }}
                       title="Change group icon"
                       aria-label="Change group icon"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#ededed]/[0.08] bg-[#232325] text-[#ededed] transition-colors duration-150 hover:bg-[#2c2c2f]"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-neutral-700 bg-neutral-800 text-neutral-100 transition-colors duration-150 hover:bg-neutral-700"
                     >
-                      <GroupIcon group={active.name} icon={active.icon} className="h-4 w-4" />
+                      <GroupIcon group={active.name} icon={active.icon} size={16} />
                     </button>
                     {iconPickerFor === "active" && (
                       <div
                         onClick={(e) => e.stopPropagation()}
-                        className="absolute top-10 left-0 z-40 w-56 rounded-xl border border-[#ededed]/[0.1] bg-[#232325] p-2.5"
+                        className="animate-surface-enter absolute top-12 left-0 z-40 w-60 rounded-[16px] border border-neutral-700 bg-neutral-800 p-2"
                       >
-                        <p className="mb-2 px-1 text-[11px] text-[#85858b]">Choose topic icon</p>
                         <div className="grid grid-cols-6 gap-1">
                           {GROUP_ICON_OPTIONS.map(({ id, label, Icon }) => {
                             const currentId = resolveIconId(active.name, active.icon);
@@ -371,49 +370,52 @@ export function GroupsView({ config, onSaved }: Props) {
                                   updateSelected({ icon: id });
                                   setIconPickerFor(null);
                                 }}
-                                className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 ${
+                                className={`flex h-8 w-8 items-center justify-center rounded-[8px] transition-colors duration-150 ${
                                   currentId === id
-                                    ? "bg-[#ededed] text-[#141415]"
-                                    : "text-[#a1a1a6] hover:bg-[#ededed]/[0.08] hover:text-[#ededed]"
+                                    ? "bg-accent text-neutral-50"
+                                    : "text-neutral-400 hover:bg-neutral-700 hover:text-neutral-100"
                                 }`}
                               >
-                                <Icon className="h-4 w-4" strokeWidth={1.5} />
+                                <Icon size={16} weight="regular" />
                               </button>
                             );
                           })}
                         </div>
                       </div>
                     )}
-                    <span className="text-[15px] font-medium text-[#ededed]">
+                    <span className="truncate text-[16px] font-medium text-neutral-100">
                       {active.name || "Untitled"}
                     </span>
-                    <span className="font-mono text-[12px] text-[#85858b]">
-                      {active.extensions.length}
+                    <span className="shrink-0 text-[14px] tabular-nums text-neutral-500">
+                      {formatNumber(active.extensions.length)}
                     </span>
                   </div>
 
                   {confirmDeleteIdx === selectedIdx ? (
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-2">
                       <button
+                        type="button"
                         onClick={() => {
                           deleteGroup(selectedIdx);
                           setConfirmDeleteIdx(null);
                         }}
-                        className="h-8 rounded-lg bg-[#e5484d] px-3 text-[12px] font-medium text-white transition-colors duration-150 hover:bg-[#dc2626]"
+                        className="h-8 rounded-[8px] bg-status-danger px-3 text-[14px] font-medium text-neutral-50 transition-colors duration-150 hover:bg-status-danger-hover"
                       >
                         Confirm delete
                       </button>
                       <button
+                        type="button"
                         onClick={() => setConfirmDeleteIdx(null)}
-                        className="h-8 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-[12px] text-[#a1a1a6] hover:text-[#ededed]"
+                        className="h-8 rounded-[8px] border border-neutral-700 bg-neutral-800 px-3 text-[14px] text-neutral-400 transition-colors duration-150 hover:text-neutral-100"
                       >
                         Cancel
                       </button>
                     </div>
                   ) : (
                     <button
+                      type="button"
                       onClick={() => setConfirmDeleteIdx(selectedIdx)}
-                      className="text-[12px] text-[#85858b] transition-colors duration-150 hover:text-[#e5484d]"
+                      className="h-8 shrink-0 rounded-[8px] px-3 text-[14px] text-neutral-400 transition-colors duration-150 hover:bg-neutral-800 hover:text-status-danger"
                     >
                       Delete group
                     </button>
@@ -422,44 +424,45 @@ export function GroupsView({ config, onSaved }: Props) {
 
                 <div className="mt-4 grid grid-cols-2 gap-4">
                   <label className="block">
-                    <span className="text-[12px] text-[#85858b]">Name</span>
+                    <span className="text-[14px] text-neutral-400">Name</span>
                     <input
                       value={active.name}
                       onChange={(e) => updateSelected({ name: e.target.value })}
-                      className="mt-1 h-9 w-full rounded-lg border border-[#ededed]/[0.08] bg-[#141415] px-3 text-[13px] text-[#ededed]"
+                      className="mt-2 h-10 w-full rounded-[8px] border border-neutral-800 bg-neutral-900 px-3 text-[14px] text-neutral-100"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[12px] text-[#85858b]">Folder</span>
+                    <span className="text-[14px] text-neutral-400">Folder</span>
                     <input
                       value={active.folder}
                       onChange={(e) => updateSelected({ folder: e.target.value })}
-                      className="mt-1 h-9 w-full rounded-lg border border-[#ededed]/[0.08] bg-[#141415] px-3 text-[13px] text-[#ededed]"
+                      className="mt-2 h-10 w-full rounded-[8px] border border-neutral-800 bg-neutral-900 px-3 text-[14px] text-neutral-100"
                     />
                   </label>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 border-b border-[#ededed]/[0.08] px-5 py-3">
+              <div className="flex items-center gap-2 border-b border-neutral-800 p-4">
                 <input
                   value={extInput}
                   onChange={(e) => setExtInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && addExtensions()}
                   placeholder="Add extensions, e.g. jxl, heif"
                   aria-label="Add extensions"
-                  className="h-9 flex-1 rounded-lg border border-[#ededed]/[0.08] bg-[#141415] px-3 text-[13px] text-[#ededed] placeholder:text-[#85858b]"
+                  className="h-10 flex-1 rounded-[8px] border border-neutral-800 bg-neutral-900 px-3 text-[14px] text-neutral-100 placeholder:text-neutral-500"
                 />
                 <button
+                  type="button"
                   onClick={addExtensions}
-                  className="h-9 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-4 text-[13px] font-medium text-[#ededed] transition-colors duration-150 hover:bg-[#2c2c2f]"
+                  className="h-10 rounded-[8px] border border-neutral-700 bg-neutral-800 px-4 text-[14px] font-medium text-neutral-100 transition-colors duration-150 hover:bg-neutral-700"
                 >
                   Add
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-5">
+              <div className="flex-1 overflow-y-auto p-4">
                 {active.extensions.length === 0 ? (
-                  <p className="py-8 text-center text-[13px] text-[#85858b]">
+                  <p className="py-8 text-center text-[14px] text-neutral-500">
                     No extensions in this group
                   </p>
                 ) : (
@@ -477,7 +480,7 @@ export function GroupsView({ config, onSaved }: Props) {
                           e.preventDefault();
                           openContextMenu(e.clientX, e.clientY, ext);
                         }}
-                        className="inline-flex h-7 cursor-grab items-center gap-1 rounded-md border border-[#ededed]/[0.08] bg-[#232325] pr-1 pl-2 font-mono text-[12px] text-[#ededed] transition-colors duration-150 hover:border-[#ededed]/20 active:cursor-grabbing"
+                        className="inline-flex h-8 cursor-grab items-center gap-1 rounded-[8px] border border-neutral-700 bg-neutral-800 pr-1 pl-3 text-[14px] text-neutral-100 transition-colors duration-150 hover:border-neutral-600 active:cursor-grabbing"
                       >
                         <button
                           type="button"
@@ -494,9 +497,9 @@ export function GroupsView({ config, onSaved }: Props) {
                           type="button"
                           onClick={() => removeExtension(selectedIdx, ext)}
                           aria-label={`Remove .${ext}`}
-                          className="rounded p-0.5 text-[#85858b] hover:text-[#ededed]"
+                          className="flex h-6 w-6 items-center justify-center rounded-[4px] text-neutral-400 transition-colors duration-150 hover:bg-neutral-700 hover:text-neutral-100"
                         >
-                          <X className="h-3 w-3" strokeWidth={1.5} />
+                          <X size={14} weight="regular" />
                         </button>
                       </div>
                     ))}
@@ -509,29 +512,31 @@ export function GroupsView({ config, onSaved }: Props) {
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between gap-4 pt-1">
+      <div className="flex items-center justify-between gap-4">
         <span
-          className={`text-[13px] ${
+          className={`text-[14px] ${
             status.kind === "error"
-              ? "text-[#e5484d]"
+              ? "text-status-danger"
               : status.kind === "ok"
-                ? "text-[#4cc38a]"
-                : "text-[#85858b]"
+                ? "text-status-active"
+                : "text-neutral-500"
           }`}
         >
           {status.text}
         </span>
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={handleDiscard}
             disabled={!dirty}
-            className="h-9 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-4 text-[13px] font-medium text-[#ededed] transition-colors duration-150 hover:bg-[#2c2c2f] disabled:opacity-35"
+            className="h-10 rounded-[8px] border border-neutral-700 bg-neutral-800 px-4 text-[14px] font-medium text-neutral-100 transition-colors duration-150 hover:bg-neutral-700 disabled:opacity-40"
           >
             Discard
           </button>
           <button
+            type="button"
             onClick={handleSave}
-            className="h-9 rounded-lg bg-[#ededed] px-4 text-[13px] font-medium text-[#141415] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+            className="h-10 rounded-[8px] bg-accent px-4 text-[14px] font-medium text-neutral-50 transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98]"
           >
             Save changes
           </button>
@@ -542,34 +547,40 @@ export function GroupsView({ config, onSaved }: Props) {
         <div
           role="menu"
           style={{ left: ctxMenu.x, top: ctxMenu.y }}
-          className="fixed z-50 w-48 rounded-xl border border-[#ededed]/[0.1] bg-[#232325] p-1"
+          className="animate-surface-enter fixed z-50 w-52 rounded-[12px] border border-neutral-700 bg-neutral-800 p-1"
           onClick={(e) => e.stopPropagation()}
         >
-          <p className="px-2.5 py-1 text-[11px] text-[#85858b]">Move .{ctxMenu.ext} to</p>
+          <p className="px-2 py-1 text-[14px] text-neutral-500">Move .{ctxMenu.ext} to</p>
           {groups.map((g, idx) =>
             idx === selectedIdx ? null : (
               <button
                 key={idx}
+                type="button"
                 role="menuitem"
                 onClick={() => {
                   moveExtension(ctxMenu.ext, idx);
                   setCtxMenu(null);
                 }}
-                className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-[13px] text-[#ededed] hover:bg-[#ededed]/[0.08]"
+                className="flex h-8 w-full items-center gap-2 rounded-[8px] px-2 text-left text-[14px] text-neutral-100 transition-colors duration-150 hover:bg-neutral-700"
               >
-                <span className={`h-2 w-2 rounded-full ${groupBadgeStyle(g.name).dot}`} />
-                {g.name}
+                <GroupIcon
+                  group={g.name}
+                  icon={g.icon}
+                  size={14}
+                  className="shrink-0 text-neutral-400"
+                />
+                <span className="truncate">{g.name}</span>
               </button>
             )
           )}
-          <div className="my-1 h-px bg-[#ededed]/[0.08]" />
           <button
+            type="button"
             role="menuitem"
             onClick={() => {
               removeExtension(selectedIdx, ctxMenu.ext);
               setCtxMenu(null);
             }}
-            className="flex h-8 w-full items-center rounded-lg px-2.5 text-left text-[13px] text-[#e5484d] hover:bg-[#e5484d]/10"
+            className="mt-1 flex h-8 w-full items-center rounded-[8px] px-2 text-left text-[14px] text-status-danger transition-colors duration-150 hover:bg-status-danger/15"
           >
             Remove .{ctxMenu.ext}
           </button>

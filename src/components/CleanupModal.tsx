@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { X } from "lucide-react";
-import { CleanupResult, Plan, groupBadgeStyle, plural } from "../types";
+import { X } from "@phosphor-icons/react";
+import { CleanupResult, Plan, formatNumber, plural } from "../types";
 import { GroupIcon } from "./GroupIcon";
 
 interface Props {
@@ -30,7 +30,7 @@ export function CleanupModal({ onClose, onDone }: Props) {
       const parts = [`Moved ${plural(res.moved, "file")}`];
       if (res.skipped) parts.push(`${res.skipped} skipped`);
       if (res.failed) parts.push(`${res.failed} failed`);
-      onDone(parts.join(" · "));
+      onDone(parts.join(", "));
       onClose();
     } finally {
       setApplying(false);
@@ -44,98 +44,105 @@ export function CleanupModal({ onClose, onDone }: Props) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Clean up Downloads"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-6"
+      aria-label="Clean up watched folders"
+      className="animate-backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-6"
       onClick={() => !applying && onClose()}
     >
+      {/* Outer radius 24px = inner radius 8px + padding 16px */}
       <div
-        className="flex max-h-[80vh] w-full max-w-[560px] flex-col rounded-2xl border border-[#ededed]/[0.08] bg-[#19191b]"
+        className="animate-surface-enter flex max-h-[80vh] w-full max-w-[560px] flex-col rounded-[24px] border border-neutral-700 bg-neutral-850 p-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-4">
-          <div>
-            <h2 className="text-lg font-medium text-[#ededed]">
-              {!plan
-                ? "Scanning Downloads"
-                : count === 0
-                  ? "Nothing to clean up"
-                  : `Move ${plural(count, "file")}`}
-            </h2>
-            <p className="mt-1 text-[13px] text-[#85858b]">
-              {!plan
-                ? "Checking finished files"
-                : count === 0
-                  ? "All loose files are already sorted or in use"
-                  : "You can undo the entire batch in one click"}
-            </p>
-          </div>
+        <div className="flex items-center justify-between gap-4 pb-4">
+          <h2 className="text-[20px] font-medium tracking-[-0.01em] text-neutral-100">
+            {!plan
+              ? "Scanning"
+              : count === 0
+                ? "Nothing to clean up"
+                : `Move ${plural(count, "file")}`}
+          </h2>
           <button
+            type="button"
             onClick={onClose}
             disabled={applying}
             aria-label="Close"
-            className="rounded-lg p-1.5 text-[#85858b] transition-colors duration-150 hover:bg-[#232325] hover:text-[#ededed]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-neutral-400 transition-colors duration-150 hover:bg-neutral-800 hover:text-neutral-100 disabled:opacity-40"
           >
-            <X className="h-4 w-4" strokeWidth={1.5} />
+            <X size={16} weight="regular" />
           </button>
         </div>
 
         {countsEntries.length > 0 && (
-          <div className="flex flex-wrap gap-x-4 gap-y-1 px-6 pb-3 text-[12px] text-[#a1a1a6]">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 pb-4 text-[14px] text-neutral-400">
             {countsEntries.map(([group, n]) => (
-              <span key={group} className="inline-flex items-center gap-1.5">
-                <span className={`h-2 w-2 rounded-full ${groupBadgeStyle(group).dot}`} />
-                {group}
-                <span className="font-mono tabular-nums text-[#85858b]">{n}</span>
+              <span key={group} className="inline-flex items-center gap-2">
+                <GroupIcon group={group} size={14} className="shrink-0 text-neutral-500" />
+                <span>{group}</span>
+                <span className="tabular-nums text-neutral-500">{formatNumber(n)}</span>
               </span>
             ))}
           </div>
         )}
 
-        <div className="mx-6 flex-1 overflow-y-auto rounded-lg border border-[#ededed]/[0.08] bg-[#141415]">
+        <div className="flex-1 overflow-y-auto rounded-[8px] border border-neutral-800 bg-neutral-900">
           {!plan ? (
-            <div className="py-12 text-center text-[13px] text-[#85858b]">Scanning</div>
+            <div className="py-12 text-center text-[14px] text-neutral-500">Scanning</div>
           ) : count === 0 ? (
-            <div className="py-12 text-center text-[13px] text-[#85858b]">Downloads is tidy</div>
+            <div className="py-12 text-center text-[14px] text-neutral-500">
+              All files are sorted
+            </div>
           ) : (
-            <div className="divide-y divide-[#ededed]/[0.06]">
+            <div className="divide-y divide-neutral-800">
               {plan.items.slice(0, 300).map((item) => (
-                <div key={item.path} className="flex h-9 items-center justify-between gap-4 px-3 text-[13px]">
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <GroupIcon group={item.group} className="h-4 w-4 shrink-0 text-[#85858b]" />
-                    <span className="truncate text-[#ededed]">{item.file_name}</span>
+                <div
+                  key={item.path}
+                  className="flex h-10 items-center justify-between gap-4 px-3 text-[14px]"
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <GroupIcon
+                      group={item.group}
+                      size={14}
+                      className="shrink-0 text-neutral-500"
+                    />
+                    <span title={item.file_name} className="truncate text-neutral-100">
+                      {item.file_name}
+                    </span>
                   </span>
-                  <span className="shrink-0 text-[12px] text-[#85858b]">{item.group}</span>
+                  <span className="shrink-0 text-[14px] text-neutral-500">{item.group}</span>
                 </div>
               ))}
               {count > 300 && (
-                <div className="py-2 text-center text-[12px] text-[#85858b]">
-                  {count - 300} more files
+                <div className="py-3 text-center text-[14px] text-neutral-500">
+                  {formatNumber(count - 300)} more files
                 </div>
               )}
             </div>
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2 px-6 py-4">
+        <div className="flex items-center justify-end gap-2 pt-4">
           <button
+            type="button"
             onClick={onClose}
             disabled={applying}
-            className="h-9 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-4 text-[13px] font-medium text-[#ededed] transition-colors duration-150 hover:bg-[#2c2c2f]"
+            className="h-10 rounded-[8px] border border-neutral-700 bg-neutral-800 px-4 text-[14px] font-medium text-neutral-100 transition-colors duration-150 hover:bg-neutral-700 disabled:opacity-40"
           >
             Cancel
           </button>
           {count === 0 ? (
             <button
+              type="button"
               onClick={onClose}
-              className="h-9 rounded-lg bg-[#ededed] px-4 text-[13px] font-medium text-[#141415] transition-colors duration-150 hover:bg-white"
+              className="h-10 rounded-[8px] bg-accent px-4 text-[14px] font-medium text-neutral-50 transition-colors duration-150 hover:bg-accent-hover"
             >
               Done
             </button>
           ) : (
             <button
+              type="button"
               onClick={handleOrganize}
               disabled={!plan || applying}
-              className="h-9 rounded-lg bg-[#ededed] px-4 text-[13px] font-medium text-[#141415] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] disabled:opacity-40"
+              className="h-10 rounded-[8px] bg-accent px-4 text-[14px] font-medium text-neutral-50 transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98] disabled:opacity-40"
             >
               {applying ? "Moving…" : `Move ${plural(count, "file")}`}
             </button>

@@ -1,55 +1,55 @@
 import {
   BookOpen,
-  Box,
   Briefcase,
   Camera,
   Cpu,
+  Cube,
   Database,
-  Download,
+  DownloadSimple,
   File,
   FileArchive,
   FileCode,
-  FileSpreadsheet,
   FileText,
-  Film,
+  FileXls,
+  FilmStrip,
   Folder,
-  Gamepad2,
+  GameController,
   Globe,
   Image,
-  Music,
+  MusicNotes,
   Package,
   Palette,
-  Presentation,
+  PresentationChart,
   Shield,
-  Terminal,
+  TerminalWindow,
   Wrench,
-  type LucideIcon,
-} from "lucide-react";
+  type Icon as PhosphorIcon,
+} from "@phosphor-icons/react";
 
 export interface IconOption {
   id: string;
   label: string;
-  Icon: LucideIcon;
+  Icon: PhosphorIcon;
 }
 
 export const GROUP_ICON_OPTIONS: IconOption[] = [
   { id: "file-text", label: "Documents", Icon: FileText },
   { id: "image", label: "Images", Icon: Image },
-  { id: "film", label: "Videos", Icon: Film },
-  { id: "music", label: "Audio", Icon: Music },
+  { id: "film", label: "Videos", Icon: FilmStrip },
+  { id: "music", label: "Audio", Icon: MusicNotes },
   { id: "file-archive", label: "Archives", Icon: FileArchive },
   { id: "package", label: "Installers", Icon: Package },
   { id: "file-code", label: "Code", Icon: FileCode },
-  { id: "download", label: "Torrents", Icon: Download },
+  { id: "download", label: "Torrents", Icon: DownloadSimple },
   { id: "book-open", label: "Books", Icon: BookOpen },
   { id: "camera", label: "Photos", Icon: Camera },
   { id: "palette", label: "Design", Icon: Palette },
-  { id: "box", label: "3D & Models", Icon: Box },
-  { id: "gamepad-2", label: "Games", Icon: Gamepad2 },
+  { id: "box", label: "3D & Models", Icon: Cube },
+  { id: "gamepad-2", label: "Games", Icon: GameController },
   { id: "database", label: "Data", Icon: Database },
-  { id: "terminal", label: "Scripts", Icon: Terminal },
-  { id: "file-spreadsheet", label: "Spreadsheets", Icon: FileSpreadsheet },
-  { id: "presentation", label: "Slides", Icon: Presentation },
+  { id: "terminal", label: "Scripts", Icon: TerminalWindow },
+  { id: "file-spreadsheet", label: "Spreadsheets", Icon: FileXls },
+  { id: "presentation", label: "Slides", Icon: PresentationChart },
   { id: "briefcase", label: "Work", Icon: Briefcase },
   { id: "shield", label: "Security", Icon: Shield },
   { id: "globe", label: "Web", Icon: Globe },
@@ -59,7 +59,7 @@ export const GROUP_ICON_OPTIONS: IconOption[] = [
   { id: "file", label: "General", Icon: File },
 ];
 
-const BY_ID: Record<string, LucideIcon> = Object.fromEntries(
+const BY_ID: Record<string, PhosphorIcon> = Object.fromEntries(
   GROUP_ICON_OPTIONS.map((o) => [o.id, o.Icon])
 );
 
@@ -83,14 +83,12 @@ export function resolveIconId(groupName: string, explicitIcon?: string | null): 
 interface Props {
   group: string;
   icon?: string | null;
+  size?: number;
   className?: string;
 }
 
-/**
- * Quiet, uniform Lucide topic icon (16px, stroke 1.5, inherits text role color).
- */
-export function GroupIcon({ group, icon, className = "h-4 w-4 shrink-0" }: Props) {
+export function GroupIcon({ group, icon, size = 16, className = "shrink-0" }: Props) {
   const id = resolveIconId(group, icon);
   const Icon = BY_ID[id] ?? File;
-  return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
+  return <Icon size={size} weight="regular" className={className} aria-hidden="true" />;
 }

@@ -1,6 +1,6 @@
 [package]
 name = "tidyload"
-version = "0.1.0"
+version = "0.1.1"
 description = "Keeps your Windows Downloads folder tidy automatically."
 authors = ["Youssef Mohamed"]
 edition = "2021"

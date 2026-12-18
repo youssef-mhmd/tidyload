@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { Copy, Minus, Square, X } from "lucide-react";
+import { CornersIn, Minus, Square, X } from "@phosphor-icons/react";
 import { TidyLoadMark } from "./TidyLoadMark";
 
 export function Titlebar() {
@@ -26,11 +26,11 @@ export function Titlebar() {
     <header
       data-tauri-drag-region
       onDoubleClick={handleDoubleClick}
-      className="flex h-10 shrink-0 items-center justify-between border-b border-[#ededed]/[0.08] bg-[#0f0f10] pl-4 select-none"
+      className="flex h-10 shrink-0 items-center justify-between border-b border-neutral-800 bg-neutral-950 pl-4 select-none"
     >
       <div data-tauri-drag-region className="flex h-full items-center gap-2">
         <TidyLoadMark className="h-5 w-5 shrink-0" />
-        <span data-tauri-drag-region className="text-[13px] font-medium text-[#ededed]">
+        <span data-tauri-drag-region className="text-[14px] font-medium text-neutral-100">
           TidyLoad
         </span>
       </div>
@@ -39,30 +39,33 @@ export function Titlebar() {
 
       <div className="flex h-full items-center">
         <button
+          type="button"
           onClick={() => win.minimize()}
           aria-label="Minimize window"
-          className="flex h-full w-11 items-center justify-center text-[#85858b] transition-colors duration-150 hover:bg-[#ededed]/[0.06] hover:text-[#ededed]"
+          className="flex h-10 w-12 items-center justify-center text-neutral-400 transition-colors duration-150 hover:bg-neutral-800 hover:text-neutral-100"
         >
-          <Minus className="h-4 w-4" strokeWidth={1.5} />
+          <Minus size={16} weight="regular" />
         </button>
         <button
+          type="button"
           onClick={() => win.toggleMaximize()}
           aria-label={maximized ? "Restore window" : "Maximize window"}
-          className="flex h-full w-11 items-center justify-center text-[#85858b] transition-colors duration-150 hover:bg-[#ededed]/[0.06] hover:text-[#ededed]"
+          className="flex h-10 w-12 items-center justify-center text-neutral-400 transition-colors duration-150 hover:bg-neutral-800 hover:text-neutral-100"
         >
           {maximized ? (
-            <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <CornersIn size={16} weight="regular" />
           ) : (
-            <Square className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <Square size={16} weight="regular" />
           )}
         </button>
         <button
+          type="button"
           onClick={() => win.hide()}
           aria-label="Hide window to system tray"
           title="Hide to system tray"
-          className="flex h-full w-11 items-center justify-center text-[#85858b] transition-colors duration-150 hover:bg-[#e5484d] hover:text-white"
+          className="flex h-10 w-12 items-center justify-center text-neutral-400 transition-colors duration-150 hover:bg-status-danger hover:text-neutral-50"
         >
-          <X className="h-4 w-4" strokeWidth={1.5} />
+          <X size={16} weight="regular" />
         </button>
       </div>
     </header>

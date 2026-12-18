@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { ChevronDown, FolderOpen, RotateCcw, Search, Undo2, X } from "lucide-react";
 import {
-  AppSnapshot,
-  UndoResult,
-  fileNameFromPath,
-  formatTime,
-  groupBadgeStyle,
-  plural,
-} from "../types";
+  ArrowCounterClockwise,
+  ArrowUUpLeft,
+  CaretDown,
+  FolderOpen,
+  MagnifyingGlass,
+  X,
+} from "@phosphor-icons/react";
+import { AppSnapshot, UndoResult, fileNameFromPath, formatTime, plural } from "../types";
 import { GroupIcon } from "./GroupIcon";
 
 interface Props {
@@ -66,7 +66,7 @@ export function ActivityView({
     const parts = [`Restored ${plural(r.restored, "file")}`];
     if (r.skipped) parts.push(`${r.skipped} skipped`);
     if (r.failed) parts.push(`${r.failed} failed`);
-    return parts.join(" · ");
+    return parts.join(", ");
   };
 
   const handleUndoEntry = async (id: string) => {
@@ -101,8 +101,11 @@ export function ActivityView({
       {/* Header */}
       <div className="flex items-start justify-between gap-4 pb-6">
         <div className="relative min-w-0">
-          <h1 className="text-2xl font-medium tracking-[-0.01em] text-[#ededed]">Activity</h1>
+          <h1 className="text-[20px] font-medium tracking-[-0.01em] text-neutral-100">
+            Activity
+          </h1>
           <button
+            type="button"
             onClick={() => {
               if (folders.length === 1) {
                 invoke("open_folder", { path: folders[0] });
@@ -111,18 +114,19 @@ export function ActivityView({
               }
             }}
             title={folders.join("\n")}
-            className="mt-1 inline-flex max-w-full items-center gap-1.5 text-[13px] text-[#85858b] transition-colors duration-150 hover:text-[#ededed]"
+            className="mt-1 inline-flex max-w-full items-center gap-2 text-[14px] text-neutral-400 transition-colors duration-150 hover:text-neutral-100"
           >
-            <FolderOpen className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+            <FolderOpen size={14} weight="regular" className="shrink-0 text-neutral-500" />
             <span className="truncate">
-              {folders.length === 1 ? folders[0] : `Watching ${plural(folders.length, "folder")}`}
+              {folders.length === 1 ? folders[0] : plural(folders.length, "folder")}
             </span>
             {folders.length > 1 && (
-              <ChevronDown
-                className={`h-3.5 w-3.5 shrink-0 transition-transform duration-150 ${
+              <CaretDown
+                size={14}
+                weight="regular"
+                className={`shrink-0 text-neutral-500 transition-transform duration-150 ${
                   showFoldersMenu ? "rotate-180" : ""
                 }`}
-                strokeWidth={1.5}
               />
             )}
           </button>
@@ -130,21 +134,21 @@ export function ActivityView({
           {showFoldersMenu && folders.length > 1 && (
             <div
               role="menu"
-              className="absolute top-14 left-0 z-40 w-80 rounded-xl border border-[#ededed]/[0.1] bg-[#19191b] p-1"
+              className="animate-surface-enter absolute top-14 left-0 z-40 w-80 rounded-[12px] border border-neutral-700 bg-neutral-850 p-1"
             >
-              <p className="px-2.5 py-1 text-[11px] text-[#85858b]">Open watched folder</p>
               {folders.map((folder) => (
                 <button
                   key={folder}
+                  type="button"
                   role="menuitem"
                   title={folder}
                   onClick={() => {
                     invoke("open_folder", { path: folder });
                     setShowFoldersMenu(false);
                   }}
-                  className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-[12px] text-[#ededed] transition-colors duration-150 hover:bg-[#232325]"
+                  className="flex h-8 w-full items-center gap-2 rounded-[8px] px-2 text-left text-[14px] text-neutral-100 transition-colors duration-150 hover:bg-neutral-800"
                 >
-                  <FolderOpen className="h-3.5 w-3.5 shrink-0 text-[#85858b]" strokeWidth={1.5} />
+                  <FolderOpen size={14} weight="regular" className="shrink-0 text-neutral-500" />
                   <span className="truncate">{folder}</span>
                 </button>
               ))}
@@ -154,16 +158,18 @@ export function ActivityView({
 
         <div className="flex shrink-0 items-center gap-2">
           <button
+            type="button"
             onClick={handleUndoLast}
             disabled={snapshot.undoable_count === 0 || busyId !== null}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-4 text-[13px] font-medium text-[#ededed] transition-[background-color,transform] duration-150 hover:bg-[#2c2c2f] active:scale-[0.98] disabled:opacity-35"
+            className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-neutral-700 bg-neutral-800 px-4 text-[14px] font-medium text-neutral-100 transition-[background-color,transform] duration-150 hover:bg-neutral-700 active:scale-[0.98] disabled:opacity-40"
           >
-            <RotateCcw className="h-4 w-4 text-[#a1a1a6]" strokeWidth={1.5} />
+            <ArrowCounterClockwise size={14} weight="regular" className="text-neutral-400" />
             Undo last
           </button>
           <button
+            type="button"
             onClick={onOpenCleanup}
-            className="inline-flex h-9 items-center rounded-lg bg-[#ededed] px-4 text-[13px] font-medium text-[#141415] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+            className="inline-flex h-10 items-center rounded-[8px] bg-accent px-4 text-[14px] font-medium text-neutral-50 transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98]"
           >
             Clean up
           </button>
@@ -174,15 +180,16 @@ export function ActivityView({
       {banner && (
         <div
           role="status"
-          className="mb-4 flex h-10 items-center justify-between rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] px-4 text-[13px] text-[#ededed]"
+          className="animate-surface-enter mb-4 flex h-10 items-center justify-between rounded-[8px] border border-neutral-700 bg-neutral-850 pr-1 pl-4 text-[14px] text-neutral-100"
         >
-          <span>{banner}</span>
+          <span className="truncate">{banner}</span>
           <button
+            type="button"
             onClick={() => onSetBanner(null)}
             aria-label="Dismiss"
-            className="rounded p-1 text-[#85858b] transition-colors duration-150 hover:text-[#ededed]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] text-neutral-400 transition-colors duration-150 hover:bg-neutral-800 hover:text-neutral-100"
           >
-            <X className="h-4 w-4" strokeWidth={1.5} />
+            <X size={16} weight="regular" />
           </button>
         </div>
       )}
@@ -190,28 +197,30 @@ export function ActivityView({
       {/* Search */}
       {snapshot.entries.length > 0 && (
         <div className="relative mb-4">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#85858b]"
-            strokeWidth={1.5}
+          <MagnifyingGlass
+            size={14}
+            weight="regular"
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-neutral-500"
           />
           <input
             ref={searchRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by file or folder"
-            aria-label="Filter by file or folder"
-            className="h-9 w-full rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] pr-16 pl-9 text-[13px] text-[#ededed] transition-colors duration-150 placeholder:text-[#85858b] focus:border-[#ededed]/25 focus:bg-[#232325]"
+            placeholder="Filter by file or group"
+            aria-label="Filter by file or group"
+            className="h-10 w-full rounded-[8px] border border-neutral-800 bg-neutral-850 pr-16 pl-10 text-[14px] text-neutral-100 transition-colors duration-150 placeholder:text-neutral-500 focus:border-neutral-600 focus:bg-neutral-800"
           />
           {query ? (
             <button
+              type="button"
               onClick={() => setQuery("")}
               aria-label="Clear filter"
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-[#85858b] hover:text-[#ededed]"
+              className="absolute top-1/2 right-1 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[4px] text-neutral-400 transition-colors duration-150 hover:bg-neutral-700 hover:text-neutral-100"
             >
-              <X className="h-4 w-4" strokeWidth={1.5} />
+              <X size={16} weight="regular" />
             </button>
           ) : (
-            <kbd className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 rounded border border-[#ededed]/[0.08] bg-[#232325] px-1.5 py-0.5 font-mono text-[11px] text-[#85858b]">
+            <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[14px] text-neutral-500">
               Ctrl K
             </kbd>
           )}
@@ -219,85 +228,83 @@ export function ActivityView({
       )}
 
       {/* Move List */}
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-[#ededed]/[0.08] bg-[#19191b]">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-[12px] border border-neutral-800 bg-neutral-850">
         {rows.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-            <p className="text-[15px] font-medium text-[#ededed]">
+          <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
+            <p className="text-[16px] font-medium text-neutral-100">
               {query ? "No matching files" : "No files sorted yet"}
-            </p>
-            <p className="mt-1 max-w-sm text-[13px] text-[#85858b]">
-              {query
-                ? "Clear the filter to see recent moves"
-                : "Finished downloads are sorted automatically and appear here"}
             </p>
             {query ? (
               <button
+                type="button"
                 onClick={() => setQuery("")}
-                className="mt-4 h-9 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-4 text-[13px] font-medium text-[#ededed] transition-colors duration-150 hover:bg-[#2c2c2f]"
+                className="h-10 rounded-[8px] border border-neutral-700 bg-neutral-800 px-4 text-[14px] font-medium text-neutral-100 transition-colors duration-150 hover:bg-neutral-700"
               >
                 Clear filter
               </button>
             ) : (
               <button
+                type="button"
                 onClick={onOpenCleanup}
-                className="mt-4 h-9 rounded-lg bg-[#ededed] px-4 text-[13px] font-medium text-[#141415] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+                className="h-10 rounded-[8px] bg-accent px-4 text-[14px] font-medium text-neutral-50 transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98]"
               >
-                Clean up existing files
+                Clean up
               </button>
             )}
           </div>
         ) : (
-          <div className="divide-y divide-[#ededed]/[0.06]">
+          <div className="divide-y divide-neutral-800">
             {rows.map((entry) => {
-              const style = groupBadgeStyle(entry.group);
               const fname = fileNameFromPath(entry.dst);
               return (
                 <div
                   key={entry.id}
-                  className="group flex h-11 items-center gap-4 px-4 transition-colors duration-150 hover:bg-[#232325]/70"
+                  className="flex h-12 items-center gap-4 px-4 transition-colors duration-150 hover:bg-neutral-800"
                 >
-                  <div className="flex w-32 shrink-0 items-center gap-2 text-[13px] text-[#a1a1a6]">
+                  <div className="flex w-36 shrink-0 items-center gap-2 text-[14px] text-neutral-400">
                     <GroupIcon
                       group={entry.group}
                       icon={iconByGroup.get(entry.group.toLowerCase())}
-                      className="h-4 w-4 shrink-0 text-[#85858b]"
+                      size={14}
+                      className="shrink-0 text-neutral-500"
                     />
                     <span className="truncate">{entry.group}</span>
-                    <span className={`ml-auto h-1.5 w-1.5 shrink-0 rounded-full ${style.dot}`} />
                   </div>
 
                   <span
                     title={entry.dst}
-                    className={`min-w-0 flex-1 truncate text-[14px] ${
-                      entry.undone ? "text-[#85858b] line-through" : "text-[#ededed]"
+                    className={`min-w-0 flex-1 truncate text-[16px] ${
+                      entry.undone ? "text-neutral-500 line-through" : "text-neutral-100"
                     }`}
                   >
                     {fname}
                   </span>
 
-                  <span className="shrink-0 font-mono text-[12px] tabular-nums text-[#85858b]">
+                  <span className="shrink-0 text-[14px] tabular-nums text-neutral-500">
                     {formatTime(entry.time)}
                   </span>
 
-                  <div className="flex w-28 shrink-0 items-center justify-end gap-1">
+                  <div className="flex w-32 shrink-0 items-center justify-end gap-1">
                     {entry.undone ? (
-                      <span className="text-[12px] text-[#85858b]">Undone</span>
+                      <span className="px-2 text-[14px] text-neutral-500">Undone</span>
                     ) : (
                       <>
                         <button
+                          type="button"
                           onClick={() => invoke("reveal_in_explorer", { path: entry.dst })}
                           aria-label={`Show ${fname} in Explorer`}
-                          className="rounded-md px-2 py-1 text-[12px] text-[#a1a1a6] transition-colors duration-150 hover:bg-[#ededed]/[0.08] hover:text-[#ededed]"
+                          className="h-8 rounded-[8px] px-2 text-[14px] text-neutral-400 transition-colors duration-150 hover:bg-neutral-700 hover:text-neutral-100"
                         >
                           Show
                         </button>
                         <button
+                          type="button"
                           disabled={busyId === entry.id}
                           onClick={() => handleUndoEntry(entry.id)}
                           aria-label={`Undo move of ${fname}`}
-                          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] text-[#a1a1a6] transition-colors duration-150 hover:bg-[#ededed]/[0.08] hover:text-[#ededed] disabled:opacity-40"
+                          className="inline-flex h-8 items-center gap-1 rounded-[8px] px-2 text-[14px] text-neutral-400 transition-colors duration-150 hover:bg-neutral-700 hover:text-neutral-100 disabled:opacity-40"
                         >
-                          <Undo2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          <ArrowUUpLeft size={14} weight="regular" />
                           Undo
                         </button>
                       </>

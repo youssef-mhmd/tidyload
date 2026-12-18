@@ -1,11 +1,34 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", sans-serif;
+
+  --color-neutral-950: #0c0c0e;
+  --color-neutral-900: #141416;
+  --color-neutral-850: #1b1b1e;
+  --color-neutral-800: #242428;
+  --color-neutral-700: #323238;
+  --color-neutral-600: #4a4a52;
+  --color-neutral-500: #71717a;
+  --color-neutral-400: #a1a1aa;
+  --color-neutral-100: #ededf0;
+  --color-neutral-50: #ffffff;
+
+  --color-accent: #ff5a36;
+  --color-accent-hover: #ff6e4d;
+
+  --color-status-active: #34c77b;
+  --color-status-paused: #e5a032;
+  --color-status-danger: #e5484d;
+  --color-status-danger-hover: #f05a5f;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
-    font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Inter", sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html,
@@ -14,19 +37,56 @@
     height: 100%;
     margin: 0;
     overflow: hidden;
-    background-color: #141415;
-    color: #ededed;
+    background-color: var(--color-neutral-900);
+    color: var(--color-neutral-100);
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  button,
+  input,
+  kbd {
+    font-family: inherit;
   }
 
   ::selection {
     background-color: rgba(255, 90, 54, 0.28);
-    color: #ededed;
+    color: var(--color-neutral-100);
   }
 
   :focus-visible {
-    outline: 2px solid #ff5a36;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
+}
+
+@keyframes surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-surface-enter {
+  animation: surface-enter 180ms var(--ease-standard) both;
+}
+
+.animate-backdrop-enter {
+  animation: backdrop-enter 160ms var(--ease-standard) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -39,8 +99,8 @@
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -48,10 +108,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(237, 237, 237, 0.12);
+  background: var(--color-neutral-700);
   border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(237, 237, 237, 0.24);
+  background: var(--color-neutral-600);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }

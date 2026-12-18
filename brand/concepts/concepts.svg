@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept A: Cascade — three kinetic stepped sorting layers -->
+  <path fill="#111111" d="M 40 52 H 168 A 14 14 0 0 1 182 66 V 82 A 14 14 0 0 1 168 96 H 40 A 14 14 0 0 1 26 82 V 66 A 14 14 0 0 1 40 52 Z"/>
+  <path fill="#111111" d="M 64 110 H 192 A 14 14 0 0 1 206 124 V 140 A 14 14 0 0 1 192 154 H 64 A 14 14 0 0 1 50 140 V 124 A 14 14 0 0 1 64 110 Z"/>
+  <path fill="#111111" d="M 88 168 H 216 A 14 14 0 0 1 230 182 V 198 A 14 14 0 0 1 216 212 H 88 A 14 14 0 0 1 74 198 V 182 A 14 14 0 0 1 88 168 Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept A: Cascade — three kinetic stepped sorting layers -->
+  <path fill="#111111" d="M 40 52 H 168 A 14 14 0 0 1 182 66 V 82 A 14 14 0 0 1 168 96 H 40 A 14 14 0 0 1 26 82 V 66 A 14 14 0 0 1 40 52 Z"/>
+  <path fill="#111111" d="M 64 110 H 192 A 14 14 0 0 1 206 124 V 140 A 14 14 0 0 1 192 154 H 64 A 14 14 0 0 1 50 140 V 124 A 14 14 0 0 1 64 110 Z"/>
+  <path fill="#111111" d="M 88 168 H 216 A 14 14 0 0 1 230 182 V 198 A 14 14 0 0 1 216 212 H 88 A 14 14 0 0 1 74 198 V 182 A 14 14 0 0 1 88 168 Z"/>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept A: Cascade — three kinetic stepped sorting layers -->
+  <path fill="#111111" d="M 40 52 H 168 A 14 14 0 0 1 182 66 V 82 A 14 14 0 0 1 168 96 H 40 A 14 14 0 0 1 26 82 V 66 A 14 14 0 0 1 40 52 Z"/>
+  <path fill="#111111" d="M 64 110 H 192 A 14 14 0 0 1 206 124 V 140 A 14 14 0 0 1 192 154 H 64 A 14 14 0 0 1 50 140 V 124 A 14 14 0 0 1 64 110 Z"/>
+  <path fill="#111111" d="M 88 168 H 216 A 14 14 0 0 1 230 182 V 198 A 14 14 0 0 1 216 212 H 88 A 14 14 0 0 1 74 198 V 182 A 14 14 0 0 1 88 168 Z"/>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept A: Cascade — three kinetic stepped sorting layers -->
+  <path fill="#111111" d="M 40 52 H 168 A 14 14 0 0 1 182 66 V 82 A 14 14 0 0 1 168 96 H 40 A 14 14 0 0 1 26 82 V 66 A 14 14 0 0 1 40 52 Z"/>
+  <path fill="#111111" d="M 64 110 H 192 A 14 14 0 0 1 206 124 V 140 A 14 14 0 0 1 192 154 H 64 A 14 14 0 0 1 50 140 V 124 A 14 14 0 0 1 64 110 Z"/>
+  <path fill="#111111" d="M 88 168 H 216 A 14 14 0 0 1 230 182 V 198 A 14 14 0 0 1 216 212 H 88 A 14 14 0 0 1 74 198 V 182 A 14 14 0 0 1 88 168 Z"/>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Cascade</text><text x="90.0" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Three kinetic stepped layers snapping into</text><text x="90.0" y="696" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">alignment</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept B: Prism Fold — architectural T monogram with 45-degree negative-space routing chevron -->
+  <path fill="#111111" d="M 44 40 H 212 A 16 16 0 0 1 228 56 V 88 A 16 16 0 0 1 212 104 H 166 L 136 134 A 11.3 11.3 0 0 1 120 134 L 90 104 H 44 A 16 16 0 0 1 28 88 V 56 A 16 16 0 0 1 44 40 Z"/>
+  <path fill="#111111" d="M 96 132 L 122 158 A 8.5 8.5 0 0 0 134 158 L 160 132 V 202 A 16 16 0 0 1 144 218 H 112 A 16 16 0 0 1 96 202 Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept B: Prism Fold — architectural T monogram with 45-degree negative-space routing chevron -->
+  <path fill="#111111" d="M 44 40 H 212 A 16 16 0 0 1 228 56 V 88 A 16 16 0 0 1 212 104 H 166 L 136 134 A 11.3 11.3 0 0 1 120 134 L 90 104 H 44 A 16 16 0 0 1 28 88 V 56 A 16 16 0 0 1 44 40 Z"/>
+  <path fill="#111111" d="M 96 132 L 122 158 A 8.5 8.5 0 0 0 134 158 L 160 132 V 202 A 16 16 0 0 1 144 218 H 112 A 16 16 0 0 1 96 202 Z"/>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept B: Prism Fold — architectural T monogram with 45-degree negative-space routing chevron -->
+  <path fill="#111111" d="M 44 40 H 212 A 16 16 0 0 1 228 56 V 88 A 16 16 0 0 1 212 104 H 166 L 136 134 A 11.3 11.3 0 0 1 120 134 L 90 104 H 44 A 16 16 0 0 1 28 88 V 56 A 16 16 0 0 1 44 40 Z"/>
+  <path fill="#111111" d="M 96 132 L 122 158 A 8.5 8.5 0 0 0 134 158 L 160 132 V 202 A 16 16 0 0 1 144 218 H 112 A 16 16 0 0 1 96 202 Z"/>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept B: Prism Fold — architectural T monogram with 45-degree negative-space routing chevron -->
+  <path fill="#111111" d="M 44 40 H 212 A 16 16 0 0 1 228 56 V 88 A 16 16 0 0 1 212 104 H 166 L 136 134 A 11.3 11.3 0 0 1 120 134 L 90 104 H 44 A 16 16 0 0 1 28 88 V 56 A 16 16 0 0 1 44 40 Z"/>
+  <path fill="#111111" d="M 96 132 L 122 158 A 8.5 8.5 0 0 0 134 158 L 160 132 V 202 A 16 16 0 0 1 144 218 H 112 A 16 16 0 0 1 96 202 Z"/>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Prism T</text><text x="592.6666666666667" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="592.6666666666667" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Architectural T monogram with a hidden 45°</text><text x="592.6666666666667" y="724" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">routing chevron</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept C: Slot Grid — 3 sorted modular tiles + 1 incoming orb snapping into place -->
+  <rect x="34" y="34" width="84" height="84" rx="22" fill="#111111"/>
+  <circle cx="180" cy="76" r="42" fill="#111111"/>
+  <rect x="34" y="138" width="84" height="84" rx="22" fill="#111111"/>
+  <rect x="138" y="138" width="84" height="84" rx="22" fill="#111111"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept C: Slot Grid — 3 sorted modular tiles + 1 incoming orb snapping into place -->
+  <rect x="34" y="34" width="84" height="84" rx="22" fill="#111111"/>
+  <circle cx="180" cy="76" r="42" fill="#111111"/>
+  <rect x="34" y="138" width="84" height="84" rx="22" fill="#111111"/>
+  <rect x="138" y="138" width="84" height="84" rx="22" fill="#111111"/>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept C: Slot Grid — 3 sorted modular tiles + 1 incoming orb snapping into place -->
+  <rect x="34" y="34" width="84" height="84" rx="22" fill="#111111"/>
+  <circle cx="180" cy="76" r="42" fill="#111111"/>
+  <rect x="34" y="138" width="84" height="84" rx="22" fill="#111111"/>
+  <rect x="138" y="138" width="84" height="84" rx="22" fill="#111111"/>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <!-- Concept C: Slot Grid — 3 sorted modular tiles + 1 incoming orb snapping into place -->
+  <rect x="34" y="34" width="84" height="84" rx="22" fill="#111111"/>
+  <circle cx="180" cy="76" r="42" fill="#111111"/>
+  <rect x="34" y="138" width="84" height="84" rx="22" fill="#111111"/>
+  <rect x="138" y="138" width="84" height="84" rx="22" fill="#111111"/>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Slot Grid</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Three locked filing tiles with an incoming</text><text x="1095.3333333333335" y="696" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">download orb</text></svg>

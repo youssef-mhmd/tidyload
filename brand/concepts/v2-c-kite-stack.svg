@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>TidyLoad — Kite Stack</title>
+  <!-- Bottom isometric sheet: Deep Jade -->
+  <path fill="#047857" d="M 128 128 L 224 176 L 128 224 L 32 176 Z"/>
+  <!-- Middle isometric sheet: Emerald -->
+  <path fill="#10B981" d="M 128 80 L 224 128 L 128 176 L 32 128 Z"/>
+  <!-- Top isometric sheet: Luminous Lime -->
+  <path fill="#A3E635" d="M 128 32 L 224 80 L 128 128 L 32 80 Z"/>
+</svg>

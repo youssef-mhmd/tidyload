@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Prism Ribbon</title>
+  <!-- Upper-left folded ribbon (Electric Indigo) -->
+  <path fill="#4F46E5" d="M 48 64 L 128 24 L 208 64 L 168 104 L 128 84 L 88 104 Z"/>
+  <!-- Middle interlocking kinetic wing (Bright Periwinkle) -->
+  <path fill="#7C7CF8" d="M 32 128 L 128 80 L 224 128 L 184 168 L 128 140 L 72 168 Z"/>
+  <!-- Lower-right luminous anchor chevron (Electric Cyan) -->
+  <path fill="#06B6D4" d="M 56 184 L 128 148 L 200 184 L 128 232 Z"/>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Prism Ribbon</title>
+  <!-- Upper-left folded ribbon (Electric Indigo) -->
+  <path fill="#4F46E5" d="M 48 64 L 128 24 L 208 64 L 168 104 L 128 84 L 88 104 Z"/>
+  <!-- Middle interlocking kinetic wing (Bright Periwinkle) -->
+  <path fill="#7C7CF8" d="M 32 128 L 128 80 L 224 128 L 184 168 L 128 140 L 72 168 Z"/>
+  <!-- Lower-right luminous anchor chevron (Electric Cyan) -->
+  <path fill="#06B6D4" d="M 56 184 L 128 148 L 200 184 L 128 232 Z"/>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Prism Ribbon</title>
+  <!-- Upper-left folded ribbon (Electric Indigo) -->
+  <path fill="#4F46E5" d="M 48 64 L 128 24 L 208 64 L 168 104 L 128 84 L 88 104 Z"/>
+  <!-- Middle interlocking kinetic wing (Bright Periwinkle) -->
+  <path fill="#7C7CF8" d="M 32 128 L 128 80 L 224 128 L 184 168 L 128 140 L 72 168 Z"/>
+  <!-- Lower-right luminous anchor chevron (Electric Cyan) -->
+  <path fill="#06B6D4" d="M 56 184 L 128 148 L 200 184 L 128 232 Z"/>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Prism Ribbon</title>
+  <!-- Upper-left folded ribbon (Electric Indigo) -->
+  <path fill="#4F46E5" d="M 48 64 L 128 24 L 208 64 L 168 104 L 128 84 L 88 104 Z"/>
+  <!-- Middle interlocking kinetic wing (Bright Periwinkle) -->
+  <path fill="#7C7CF8" d="M 32 128 L 128 80 L 224 128 L 184 168 L 128 140 L 72 168 Z"/>
+  <!-- Lower-right luminous anchor chevron (Electric Cyan) -->
+  <path fill="#06B6D4" d="M 56 184 L 128 148 L 200 184 L 128 232 Z"/>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Prism Ribbon</text><text x="90.0" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Layered indigo-to-cyan kinetic folds</text><text x="90.0" y="696" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">routing cleanly downward</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Chroma Slots</title>
+  <!-- Top-left tile: Deep Violet -->
+  <rect x="32" y="32" width="88" height="88" rx="24" fill="#6D28D9"/>
+  <!-- Top-right incoming orb: Warm Vermilion Coral -->
+  <circle cx="180" cy="76" r="44" fill="#FF5A36"/>
+  <!-- Bottom-left tile: Golden Amber -->
+  <rect x="32" y="136" width="88" height="88" rx="24" fill="#F59E0B"/>
+  <!-- Bottom-right tile: Electric Teal -->
+  <rect x="136" y="136" width="88" height="88" rx="24" fill="#0D9488"/>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Chroma Slots</title>
+  <!-- Top-left tile: Deep Violet -->
+  <rect x="32" y="32" width="88" height="88" rx="24" fill="#6D28D9"/>
+  <!-- Top-right incoming orb: Warm Vermilion Coral -->
+  <circle cx="180" cy="76" r="44" fill="#FF5A36"/>
+  <!-- Bottom-left tile: Golden Amber -->
+  <rect x="32" y="136" width="88" height="88" rx="24" fill="#F59E0B"/>
+  <!-- Bottom-right tile: Electric Teal -->
+  <rect x="136" y="136" width="88" height="88" rx="24" fill="#0D9488"/>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Chroma Slots</title>
+  <!-- Top-left tile: Deep Violet -->
+  <rect x="32" y="32" width="88" height="88" rx="24" fill="#6D28D9"/>
+  <!-- Top-right incoming orb: Warm Vermilion Coral -->
+  <circle cx="180" cy="76" r="44" fill="#FF5A36"/>
+  <!-- Bottom-left tile: Golden Amber -->
+  <rect x="32" y="136" width="88" height="88" rx="24" fill="#F59E0B"/>
+  <!-- Bottom-right tile: Electric Teal -->
+  <rect x="136" y="136" width="88" height="88" rx="24" fill="#0D9488"/>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Chroma Slots</title>
+  <!-- Top-left tile: Deep Violet -->
+  <rect x="32" y="32" width="88" height="88" rx="24" fill="#6D28D9"/>
+  <!-- Top-right incoming orb: Warm Vermilion Coral -->
+  <circle cx="180" cy="76" r="44" fill="#FF5A36"/>
+  <!-- Bottom-left tile: Golden Amber -->
+  <rect x="32" y="136" width="88" height="88" rx="24" fill="#F59E0B"/>
+  <!-- Bottom-right tile: Electric Teal -->
+  <rect x="136" y="136" width="88" height="88" rx="24" fill="#0D9488"/>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Chroma Slots</text><text x="592.6666666666667" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="592.6666666666667" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Color-coded sorting tiles with a coral orb</text><text x="592.6666666666667" y="724" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">snapping into place</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Kite Stack</title>
+  <!-- Bottom isometric sheet: Deep Jade -->
+  <path fill="#047857" d="M 128 128 L 224 176 L 128 224 L 32 176 Z"/>
+  <!-- Middle isometric sheet: Emerald -->
+  <path fill="#10B981" d="M 128 80 L 224 128 L 128 176 L 32 128 Z"/>
+  <!-- Top isometric sheet: Luminous Lime -->
+  <path fill="#A3E635" d="M 128 32 L 224 80 L 128 128 L 32 80 Z"/>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Kite Stack</title>
+  <!-- Bottom isometric sheet: Deep Jade -->
+  <path fill="#047857" d="M 128 128 L 224 176 L 128 224 L 32 176 Z"/>
+  <!-- Middle isometric sheet: Emerald -->
+  <path fill="#10B981" d="M 128 80 L 224 128 L 128 176 L 32 128 Z"/>
+  <!-- Top isometric sheet: Luminous Lime -->
+  <path fill="#A3E635" d="M 128 32 L 224 80 L 128 128 L 32 80 Z"/>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Kite Stack</title>
+  <!-- Bottom isometric sheet: Deep Jade -->
+  <path fill="#047857" d="M 128 128 L 224 176 L 128 224 L 32 176 Z"/>
+  <!-- Middle isometric sheet: Emerald -->
+  <path fill="#10B981" d="M 128 80 L 224 128 L 128 176 L 32 128 Z"/>
+  <!-- Top isometric sheet: Luminous Lime -->
+  <path fill="#A3E635" d="M 128 32 L 224 80 L 128 128 L 32 80 Z"/>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title>TidyLoad — Kite Stack</title>
+  <!-- Bottom isometric sheet: Deep Jade -->
+  <path fill="#047857" d="M 128 128 L 224 176 L 128 224 L 32 176 Z"/>
+  <!-- Middle isometric sheet: Emerald -->
+  <path fill="#10B981" d="M 128 80 L 224 128 L 128 176 L 32 128 Z"/>
+  <!-- Top isometric sheet: Luminous Lime -->
+  <path fill="#A3E635" d="M 128 32 L 224 80 L 128 128 L 32 80 Z"/>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Kite Stack</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Floating isometric sheets in jade, emerald,</text><text x="1095.3333333333335" y="696" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">and electric lime</text></svg>

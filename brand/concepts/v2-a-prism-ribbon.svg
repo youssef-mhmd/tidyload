@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>TidyLoad — Prism Ribbon</title>
+  <!-- Upper-left folded ribbon (Electric Indigo) -->
+  <path fill="#4F46E5" d="M 48 64 L 128 24 L 208 64 L 168 104 L 128 84 L 88 104 Z"/>
+  <!-- Middle interlocking kinetic wing (Bright Periwinkle) -->
+  <path fill="#7C7CF8" d="M 32 128 L 128 80 L 224 128 L 184 168 L 128 140 L 72 168 Z"/>
+  <!-- Lower-right luminous anchor chevron (Electric Cyan) -->
+  <path fill="#06B6D4" d="M 56 184 L 128 148 L 200 184 L 128 232 Z"/>
+</svg>

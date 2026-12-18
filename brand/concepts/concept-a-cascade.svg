@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Concept A: Cascade — three kinetic stepped sorting layers -->
+  <path fill="#111111" d="M 40 52 H 168 A 14 14 0 0 1 182 66 V 82 A 14 14 0 0 1 168 96 H 40 A 14 14 0 0 1 26 82 V 66 A 14 14 0 0 1 40 52 Z"/>
+  <path fill="#111111" d="M 64 110 H 192 A 14 14 0 0 1 206 124 V 140 A 14 14 0 0 1 192 154 H 64 A 14 14 0 0 1 50 140 V 124 A 14 14 0 0 1 64 110 Z"/>
+  <path fill="#111111" d="M 88 168 H 216 A 14 14 0 0 1 230 182 V 198 A 14 14 0 0 1 216 212 H 88 A 14 14 0 0 1 74 198 V 182 A 14 14 0 0 1 88 168 Z"/>
+</svg>

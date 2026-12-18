@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <title>TidyLoad</title>
+  <!-- Graphite-Coral Bento-Orb mark -->
+  <g transform="translate(24, 16) scale(0.5)">
+    <rect x="8" y="8" width="240" height="240" rx="60" fill="#18181B"/>
+    <rect x="10" y="10" width="236" height="236" rx="58" fill="none" stroke="#303036" stroke-width="4"/>
+    <rect x="48" y="48" width="68" height="160" rx="22" fill="#EDEDED"/>
+    <circle cx="171" cy="85" r="37" fill="#FF5A36"/>
+    <rect x="134" y="136" width="74" height="72" rx="22" fill="#52525B"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="180" y="104" font-family="Segoe UI Variable Display, Segoe UI, Inter, -apple-system, sans-serif" font-size="76" font-weight="600" letter-spacing="-2.5" fill="#18181B" class="wordmark">TidyLoad</text>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .wordmark { fill: #EDEDED; }
+    }
+  </style>
+</svg>

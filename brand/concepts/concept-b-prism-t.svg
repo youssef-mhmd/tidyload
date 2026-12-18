@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Concept B: Prism Fold — architectural T monogram with 45-degree negative-space routing chevron -->
+  <path fill="#111111" d="M 44 40 H 212 A 16 16 0 0 1 228 56 V 88 A 16 16 0 0 1 212 104 H 166 L 136 134 A 11.3 11.3 0 0 1 120 134 L 90 104 H 44 A 16 16 0 0 1 28 88 V 56 A 16 16 0 0 1 44 40 Z"/>
+  <path fill="#111111" d="M 96 132 L 122 158 A 8.5 8.5 0 0 0 134 158 L 160 132 V 202 A 16 16 0 0 1 144 218 H 112 A 16 16 0 0 1 96 202 Z"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>TidyLoad — Chroma Slots</title>
+  <!-- Top-left tile: Deep Violet -->
+  <rect x="32" y="32" width="88" height="88" rx="24" fill="#6D28D9"/>
+  <!-- Top-right incoming orb: Warm Vermilion Coral -->
+  <circle cx="180" cy="76" r="44" fill="#FF5A36"/>
+  <!-- Bottom-left tile: Golden Amber -->
+  <rect x="32" y="136" width="88" height="88" rx="24" fill="#F59E0B"/>
+  <!-- Bottom-right tile: Electric Teal -->
+  <rect x="136" y="136" width="88" height="88" rx="24" fill="#0D9488"/>
+</svg>

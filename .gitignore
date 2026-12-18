@@ -1,13 +1,12 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
+node_modules/
 dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-
-# PyInstaller
-*.spec
+src-tauri/target/
+src-tauri/gen/
+.agents/
+.aider-desk/
+.claude/
+skills-lock.json
+desktop.ini
+*.log
+.DS_Store
+Thumbs.db

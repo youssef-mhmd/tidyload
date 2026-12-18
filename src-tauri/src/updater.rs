@@ -68,11 +68,14 @@ pub fn check_latest() -> Result<UpdateInfo, String> {
     let latest_clean = release.tag_name.trim_start_matches(['v', 'V']).to_string();
     let has_update = is_newer(&latest_clean, CURRENT_VERSION);
 
-    // Prefer standalone tidyload.exe, then any Windows setup .exe
+    // Prefer Windows NSIS setup installer, falling back to any .exe asset
     let asset = release
         .assets
         .iter()
-        .find(|a| a.name.eq_ignore_ascii_case("tidyload.exe"))
+        .find(|a| {
+            let n = a.name.to_ascii_lowercase();
+            n.ends_with(".exe") && n.contains("setup")
+        })
         .or_else(|| {
             release
                 .assets

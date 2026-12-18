@@ -47,8 +47,8 @@ file.
 ## Install
 
 1. Open the [Releases page](https://github.com/youssef-mhmd/tidyload/releases).
-2. Download `tidyload.exe` from the latest release.
-3. Run `tidyload.exe`. On first launch, a short setup screen asks whether to
+2. Download and run `TidyLoad_…_x64-setup.exe` from the latest release.
+3. Open TidyLoad. On first launch, a short setup screen asks whether to
    start with Windows, start minimized to the tray, which folders to watch, and
    whether to clean existing files.
 
